@@ -1,0 +1,168 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 24px 12px;
+    background: #d1d5db;
+    font-family: "Courier New", Courier, monospace;
+    color: #111827;
+}
+
+/* ===== KERTAS STRUK ===== */
+.struk-wrap {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+}
+
+.struk {
+    background: #fffef8;
+    padding: 20px 22px;
+}
+
+/* Tepi bergerigi atas & bawah */
+.gerigi { height: 10px; }
+.gerigi.atas {
+    background:
+        linear-gradient(135deg, transparent 8px, #fffef8 0),
+        linear-gradient(225deg, transparent 8px, #fffef8 0);
+    background-size: 16px 16px;
+}
+.gerigi.bawah {
+    background:
+        linear-gradient(-45deg, transparent 8px, #fffef8 0),
+        linear-gradient(45deg, transparent 8px, #fffef8 0);
+    background-size: 16px 16px;
+}
+
+h1 {
+    margin: 0;
+    text-align: center;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+}
+
+hr { border: none; border-top: 2px dashed #6b7280; margin: 14px 0; }
+hr.tebal { border-top-style: solid; border-top-width: 2px; border-color: #111827; }
+
+.tengah { text-align: center; }
+.kecil { font-size: 0.8rem; color: #4b5563; margin: 4px 0; }
+.judul-seksi { margin: 0 0 8px; font-weight: bold; font-size: 0.85rem; letter-spacing: 1px; }
+
+/* ===== BAR TINGKAT DISKON ===== */
+.tier { margin-bottom: 10px; padding: 6px; border-radius: 4px; }
+.tier.aktif { background: #fef9c3; outline: 2px solid #111827; }
+
+.tier-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.bar { height: 14px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+.isi { height: 100%; }
+
+.abu    { background: #9ca3af; }
+.oranye { background: #f97316; }
+.hijau  { background: #16a34a; }
+
+/* ===== BAR PROGRES ===== */
+.meter {
+    position: relative;
+    height: 20px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.meter-isi { height: 100%; transition: width 0.6s; }
+.tanda {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #111827;
+}
+.t50 { left: 50%; }
+
+.meter-skala {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    margin-top: 4px;
+    color: #4b5563;
+}
+.pesan { font-weight: bold; font-size: 0.85rem; margin: 10px 0 0; }
+
+/* ===== FORM ===== */
+label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 0.85rem; }
+
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    background: #fff;
+    border: 2px solid #111827;
+    border-radius: 4px;
+}
+input[type="number"]:focus { outline: none; background: #fef9c3; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.chips button {
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    background: #fff;
+    border: 1px dashed #111827;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.chips button:hover { background: #fef9c3; }
+
+.btn-hitung {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #fff;
+    background: #111827;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-hitung:hover { background: #374151; }
+
+.error { color: #b91c1c; font-size: 0.85rem; margin-top: 10px; }
+
+/* ===== HASIL ===== */
+.baris {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+}
+.baris.diskon { color: #b91c1c; }
+.baris.total { font-size: 1.2rem; font-weight: bold; }
+.hemat { font-weight: bold; margin: 10px 0 0; }
+
+/* Barcode hiasan */
+.barcode {
+    height: 40px;
+    margin: 12px 20px 0;
+    background: repeating-linear-gradient(
+        90deg,
+        #111827 0 2px, transparent 2px 4px,
+        #111827 4px 5px, transparent 5px 9px,
+        #111827 9px 12px, transparent 12px 14px
+    );
+}
+
+@media (max-width: 420px) {
+    .struk { padding: 16px; }
+    h1 { font-size: 1.3rem; }
+}
