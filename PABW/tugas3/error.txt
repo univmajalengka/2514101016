@@ -2,10 +2,10 @@
             𝜗ৎ DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR 𝜗ৎ
 ⊹₊˚‧︵‿₊୨ TUGAS PROYEK PENGEMBANGAN APLIKASI BERBASIS WEB #3 ୧₊‿︵‧˚₊⊹
 
-Nama Mahasiswa : Nayla Arsya Ramadhani  
-NPM            : 2514101016
-Mata Kuliah    : Pengembangan Aplikasi Berbasis Web  
-Semester       : 3  
+Nama Mahasiswa : Nayla Arsya Ramadhani
+NPM             : 2514101016
+Mata Kuliah     : Pengembangan Aplikasi Berbasis Web
+Semester        : 3
 
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
  1. ERROR PENULISAN VARIABEL
@@ -15,7 +15,7 @@ Semester       : 3
 - Penyebab: Variabel tidak menggunakan tanda `$`.
 - Perbaikan:
   ```php
-  $sekolah = $_POST['sekolah_asal'];
+  $sekolah = trim($_POST["sekolah_asal"] ?? "");
   ```
 
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
@@ -31,11 +31,99 @@ Semester       : 3
 
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
  3. ERROR KONEKSI DATABASE
-- File: `koneksi.php`
-- Kode: `$password = "12345";`
+- File: `Koneksi.php`
+- Kode awal: `$password = "12345";`
 - Pesan error: Jika password tidak sesuai, koneksi database gagal dengan pesan `Access denied for user 'root'@'localhost'`.
-- Penyebab: Password pada kode tidak sesuai dengan konfigurasi MySQL di komputer.
+- Penyebab: Password pada kode tidak sesuai dengan konfigurasi MySQL di komputer (pada XAMPP default, user root tidak memiliki password).
 - Perbaikan: Menyesuaikan nilai password dengan konfigurasi MySQL yang digunakan.
+  ```php
+  $password = "";
+  ```
+
+⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
+ 4. ERROR DATABASE BELUM DIBUAT
+- File: `calon_siswa.sql`
+- Kode awal: script hanya berisi `CREATE TABLE` tanpa membuat database.
+- Pesan error: `Uncaught mysqli_sql_exception: Unknown database 'pendaftaran_siswa'`
+- Penyebab: Database `pendaftaran_siswa` belum ada saat koneksi dilakukan.
+- Perbaikan: Tambahkan pembuatan database di awal script.
+  ```sql
+  CREATE DATABASE IF NOT EXISTS pendaftaran_siswa;
+  USE pendaftaran_siswa;
+  ```
+
+⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
+ 5. ERROR REDIRECT KE HALAMAN YANG TIDAK ADA
+- File: `proses-pendaftaran-2.php`
+- Kode awal: `header('Location: index.php?status=sukses');`
+- Pesan error: `Not Found - The requested URL was not found on this server.`
+- Penyebab: File `index.php` tidak tersedia di folder tugas3.
+- Perbaikan: Arahkan ke `Form-daftar.php` dengan path relatif, lalu tambahkan `exit`.
+  ```php
+  header("Location: Form-daftar.php?status=sukses");
+  exit;
+  ```
+
+⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
+ 6. ERROR INPUT JENIS KELAMIN KOSONG
+- File: `proses-pendaftaran-2.php`
+- Kode awal: `$jk = $_POST['jenis_kelamin'];`
+- Pesan error: `Warning: Undefined array key "jenis_kelamin"`
+- Penyebab: Radio button tidak dipilih sehingga data tidak dikirim oleh browser.
+- Perbaikan: Tambahkan atribut `required` pada form dan gunakan nilai default di sisi server.
+  ```php
+  $jk = $_POST["jenis_kelamin"] ?? "";
+  ```
+
+⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
+ 7. RENTAN SQL INJECTION
+- File: `proses-pendaftaran-2.php`
+- Kode awal: query `INSERT` yang memasukkan `$nama`, `$alamat`, dan lainnya langsung ke dalam string SQL.
+- Pesan error: Input yang mengandung tanda petik (misalnya O'Brien) menyebabkan `You have an error in your SQL syntax`.
+- Penyebab: Input pengguna tidak diamankan sebelum masuk ke query.
+- Perbaikan: Gunakan prepared statement.
+  ```php
+  $stmt = mysqli_prepare($db, $sql);
+  mysqli_stmt_bind_param($stmt, "sssss", $nama, $alamat, $jk, $agama, $sekolah);
+  mysqli_stmt_execute($stmt);
+  ```
+
+⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
+ 8. PERBEDAAN HURUF BESAR/KECIL NAMA FILE
+- File: `proses-pendaftaran-2.php`
+- Kode awal: `include("koneksi.php");` (nama file asli `Koneksi.php`)
+- Pesan error: `Failed to open stream: No such file or directory` (terjadi di server Linux).
+- Penyebab: Linux membedakan huruf besar dan kecil, sedangkan Windows tidak.
+- Perbaikan: Samakan penulisan dengan nama file asli.
+  ```php
+  require_once "Koneksi.php";
+  ```
+
+⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
+ 9. PENGATURAN TABEL KURANG TEPAT
+- File: `calon_siswa.sql`
+- Kode awal: `AUTO_INCREMENT=13` dan `COLLATE='latin1_swedish_ci'`
+- Dampak: Id pertama dimulai dari 13 dan collation kurang cocok untuk teks modern.
+- Penyebab: Pengaturan bawaan hasil ekspor tabel dari tools database.
+- Perbaikan: Hapus `AUTO_INCREMENT=13` dan gunakan `utf8mb4`.
+  ```sql
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  ```
+
+⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
+ 10. HASIL SIMPAN TIDAK DITAMPILKAN
+- File: `Form-daftar.php`
+- Kode awal: Form tidak menampilkan pesan apa pun setelah diarahkan ke `Form-daftar.php?status=sukses` atau `status=gagal`.
+- Dampak: Pengguna tidak tahu apakah data berhasil disimpan atau tidak.
+- Penyebab: Parameter `status` pada URL tidak dibaca oleh halaman.
+- Perbaikan: Tampilkan pesan berdasarkan nilai `status`.
+  ```php
+  <?php if (isset($_GET['status'])): ?>
+    <p class="status">
+      <?= $_GET['status'] === 'sukses' ? 'Pendaftaran berhasil!' : 'Pendaftaran gagal.' ?>
+    </p>
+  <?php endif; ?>
+  ```
 
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
                       𝜗ৎ HASIL PENGUJIAN 𝜗ৎ
