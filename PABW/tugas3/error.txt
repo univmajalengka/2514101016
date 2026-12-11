@@ -11,11 +11,11 @@ Semester       : 3
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
 
  1. ERROR PENULISAN VARIABEL
-- **File:** `proses-pendaftaran-2.php`
-- **Kode awal:** `sekolah = $_POST['sekolah_asal'];`
-- **Pesan error:** Parse error karena penulisan variabel tidak sesuai sintaks PHP.
-- **Penyebab:** Variabel tidak menggunakan tanda `$`.
-- **Perbaikan:**
+- File: `proses-pendaftaran-2.php`
+- Kode awal: `sekolah = $_POST['sekolah_asal'];`
+- Pesan error: Parse error karena penulisan variabel tidak sesuai sintaks PHP.
+- Penyebab: Variabel tidak menggunakan tanda `$`.
+- Perbaikan:
   ```php
   $sekolah = $_POST['sekolah_asal'];
   ```
@@ -23,11 +23,11 @@ Semester       : 3
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
 
  2. ERROR DOCTYPE HTML
-- **File:** `Form-daftar.php`
-- **Kode awal:** `<DOCTYPE >`
-- **Dampak:** Browser dapat menampilkan halaman dalam mode Quirks sehingga tampilan tidak mengikuti standar HTML.
-- **Penyebab:** Deklarasi DOCTYPE tidak ditulis dengan benar.
-- **Perbaikan:**
+- File: `Form-daftar.php`
+- Kode awal: `<DOCTYPE >`
+- Dampak: Browser dapat menampilkan halaman dalam mode Quirks sehingga tampilan tidak mengikuti standar HTML.
+- Penyebab: Deklarasi DOCTYPE tidak ditulis dengan benar.
+- Perbaikan:
   ```html
   <!DOCTYPE html>
   ```
@@ -35,13 +35,13 @@ Semester       : 3
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
 
  3. ERROR KONEKSI DATABASE
-- **File:** `koneksi.php`
-- **Kode:** `$password = "12345";`
-- **Pesan error:** Jika password tidak sesuai, koneksi database gagal dengan pesan `Access denied for user 'root'@'localhost'`.
-- **Penyebab:** Password pada kode tidak sesuai dengan konfigurasi MySQL di komputer.
-- **Perbaikan:** Menyesuaikan nilai password dengan konfigurasi MySQL yang digunakan.
+- File: `koneksi.php`
+- Kode: `$password = "12345";`
+- Pesan error: Jika password tidak sesuai, koneksi database gagal dengan pesan `Access denied for user 'root'@'localhost'`.
+- Penyebab: Password pada kode tidak sesuai dengan konfigurasi MySQL di komputer.
+- Perbaikan: Menyesuaikan nilai password dengan konfigurasi MySQL yang digunakan.
 
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
-𝜗ৎ HASIL PENGUJIAN 𝜗ৎ
+                      𝜗ৎ HASIL PENGUJIAN 𝜗ৎ
 
 Setelah kesalahan diperbaiki dan konfigurasi database disesuaikan, program diuji kembali. Formulir dapat digunakan untuk memasukkan data siswa dan data berhasil disimpan ke tabel `calon_siswa` apabila koneksi serta database sudah benar.
