@@ -1,4 +1,3 @@
-
 -- Membuat database
 CREATE DATABASE IF NOT EXISTS pendaftaran_siswa;
 

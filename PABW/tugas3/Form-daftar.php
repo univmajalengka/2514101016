@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulir Pendaftaran Siswa Baru | SMK Coding</title>    <link rel="stylesheet" href="style.css">
+    <title>Formulir Pendaftaran Siswa Baru | SMK Coding</title>  
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -49,6 +49,14 @@
             <h2>PROFILE SISWA</h2>
             <p>Isi data dirimu untuk memulai petualangan barumu!</p>
         </div>
+
+        <?php if (isset($_GET['status'])): ?>
+          <?php $ok = $_GET['status'] === 'sukses'; ?>
+              <p class="status <?= $ok ? 'sukses' : 'gagal' ?>">
+          <?= $ok ? 'Pendaftaran berhasil!' : 'Pendaftaran gagal.' ?>
+              </p>
+        <?php endif; ?>
+
 
         <form action="proses-pendaftaran-2.php" method="POST">
 
@@ -107,7 +115,7 @@
         </form>
 
         <div class="form-footer">
-            ✧ MADE WITH LOVE & KLNOWLEDGE MAGIC ✧
+            ✧ MADE WITH LOVE & KNOWLEDGE MAGIC ✧
         </div>
     </div>
 

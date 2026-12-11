@@ -1,4 +1,3 @@
-
 <?php
 
 // Menghubungkan ke database
