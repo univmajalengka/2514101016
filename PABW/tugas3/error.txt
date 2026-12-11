@@ -3,10 +3,10 @@
 # DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR
 **TUGAS PROYEK PENGEMBANGAN APLIKASI BERBASIS WEB #3**
 
-Nama Mahasiswa : …  
-NPM : …  
-Mata Kuliah : Pengembangan Aplikasi Berbasis Web  
-Semester : 3  
+Nama Mahasiswa : Nayla Arsya Ramadhani  
+NPM            : 2514101016
+Mata Kuliah    : Pengembangan Aplikasi Berbasis Web  
+Semester       : 3  
 
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
 
