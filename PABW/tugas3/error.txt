@@ -1,5 +1,4 @@
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
-
             𝜗ৎ DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR 𝜗ৎ
 ⊹₊˚‧︵‿₊୨ TUGAS PROYEK PENGEMBANGAN APLIKASI BERBASIS WEB #3 ୧₊‿︵‧˚₊⊹
 
@@ -9,7 +8,6 @@ Mata Kuliah    : Pengembangan Aplikasi Berbasis Web
 Semester       : 3  
 
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
-
  1. ERROR PENULISAN VARIABEL
 - File: `proses-pendaftaran-2.php`
 - Kode awal: `sekolah = $_POST['sekolah_asal'];`
@@ -21,7 +19,6 @@ Semester       : 3
   ```
 
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
-
  2. ERROR DOCTYPE HTML
 - File: `Form-daftar.php`
 - Kode awal: `<DOCTYPE >`
@@ -33,7 +30,6 @@ Semester       : 3
   ```
 
 ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔⏔
-
  3. ERROR KONEKSI DATABASE
 - File: `koneksi.php`
 - Kode: `$password = "12345";`
